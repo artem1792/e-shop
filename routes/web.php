@@ -40,7 +40,7 @@ Route::get('/categories', [CategoryController::class, 'index'])
     ->name('categories.index');
 
 // 2. Страница товаров конкретной категории 
-Route::get('/categories/{category}', [CategoryController::class, 'show'])
+Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])
     ->name('categories.show');
 
 

@@ -1,4 +1,4 @@
-<x-main-layout>
+<x-main-layout title="{{ $product->page_title }}" description="{{ $product->page_description }}" keywords="{{ $product->keywords }}">
     <div class="container mx-auto">
         <h2>Редактирование информации о продукте</h2>
         <form method="POST" action="{{ route('products.update',['product'=>$product]) }}">
