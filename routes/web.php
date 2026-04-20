@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrderController;
@@ -20,10 +22,10 @@ Route::get('/products/create',[ProductController::class, 'create'])
 Route::post('/products',[ProductController::class,'store'])
             ->name('products.store');
 
-Route::get('/products/{product}',[ProductController::class,'show'])
+Route::get('/products/{product:slug}',[ProductController::class,'show'])
             ->name('products.show');
 
-Route::get('/products/{product}/edit',[ProductController::class,'edit'])
+Route::get('/products/{product:slug}/edit',[ProductController::class,'edit'])
             ->name('products.edit');
 
 Route::put('/products/{product}',[ProductController::class, 'update'])
@@ -33,6 +35,13 @@ Route::put('/products/{product}',[ProductController::class, 'update'])
 Route::delete('/products/{product}',[ProductController::class,'destroy'])
             ->name('products.destroy');
 
+// 1. Список всех категорий
+Route::get('/categories', [CategoryController::class, 'index'])
+    ->name('categories.index');
+
+// 2. Страница товаров конкретной категории 
+Route::get('/categories/{category}', [CategoryController::class, 'show'])
+    ->name('categories.show');
 
 
 Route::get('/orders/show',[OrderController::class, 'show'])
