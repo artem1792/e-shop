@@ -6,7 +6,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
-
+use App\Http\Controllers\ThemeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,6 +43,14 @@ Route::get('/categories', [CategoryController::class, 'index'])
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])
     ->name('categories.show');
 
+Route::post('/theme/toggle', [ThemeController::class, 'toggle'])->name('theme.toggle');
+
+Route::post('/order/add-item', [OrderController::class, 'addItem'])->name('order.add-item');
+
+Route::get('/clean-session', function() {
+    session()->flush();
+    return redirect()->back();
+});
 
 Route::get('/orders/show',[OrderController::class, 'show'])
         ->name('orders.show');
